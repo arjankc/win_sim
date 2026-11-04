@@ -212,24 +212,24 @@ const DiskManagementApp = () => {
                     {partitions.find(p => p.id === contextMenu.partitionId)?.type === 'unallocated' ? (
                         <>
                             <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer font-bold" onClick={handleCreateVolume}>New Simple Volume...</div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500">New Spanned Volume...</div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500">New Striped Volume...</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500" onClick={() => { setContextMenu(null); showToast('New Spanned Volume is simulated in WinSim', 'simulation'); }}>New Spanned Volume...</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500" onClick={() => { setContextMenu(null); showToast('New Striped Volume is simulated in WinSim', 'simulation'); }}>New Striped Volume...</div>
                             <div className="border-t my-1"></div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer">Properties</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => { setContextMenu(null); showToast('Volume properties: simulated view', 'simulation'); }}>Properties</div>
                         </>
                     ) : (
                         <>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer">Open</div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer">Explore</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => { setContextMenu(null); showToast('Open is simulated in WinSim', 'simulation'); }}>Open</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => { setContextMenu(null); showToast('Explore is simulated in WinSim', 'simulation'); }}>Explore</div>
                             <div className="border-t my-1"></div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500">Mark Partition as Active</div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500">Change Drive Letter and Paths...</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500" onClick={() => { setContextMenu(null); showToast('Mark Partition as Active is simulated in WinSim', 'simulation'); }}>Mark Partition as Active</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500" onClick={() => { setContextMenu(null); showToast('Change Drive Letter is simulated in WinSim', 'simulation'); }}>Change Drive Letter and Paths...</div>
                             <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => handleFormat(contextMenu.partitionId)}>Format...</div>
                             <div className="border-t my-1"></div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500">Shrink Volume...</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer text-gray-500" onClick={() => { setContextMenu(null); showToast('Shrink Volume is simulated in WinSim', 'simulation'); }}>Shrink Volume...</div>
                             <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => handleDeleteVolume(contextMenu.partitionId)}>Delete Volume...</div>
                             <div className="border-t my-1"></div>
-                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer">Properties</div>
+                            <div className="px-4 py-1 hover:bg-[#E5F3FF] cursor-pointer" onClick={() => { setContextMenu(null); showToast('Volume properties: simulated view', 'simulation'); }}>Properties</div>
                         </>
                     )}
                 </div>
@@ -484,9 +484,9 @@ const MailApp = () => {
                 ) : (
                     <div className="space-y-1">
                         {view === 'inbox' ? 
-                            (inbox.length === 0 ? <div className="text-gray-500 text-center mt-10">Nothing here</div> : inbox.map((m,i)=><div key={i} className="border-b p-3 hover:bg-blue-50 cursor-pointer"><div className="font-bold flex justify-between"><span>{m.from}</span><span className="text-xs font-normal text-gray-500">{m.date}</span></div><div>{m.subject}</div><div className="text-gray-600 truncate text-sm">{m.body}</div></div>)) 
+                            (inbox.length === 0 ? <div className="text-gray-500 text-center mt-10">Nothing here</div> : inbox.map((m,i)=><div key={i} onClick={() => showToast(`${m.subject} — preview simulated`, 'simulation')} className="border-b p-3 hover:bg-blue-50 cursor-pointer"><div className="font-bold flex justify-between"><span>{m.from}</span><span className="text-xs font-normal text-gray-500">{m.date}</span></div><div>{m.subject}</div><div className="text-gray-600 truncate text-sm">{m.body}</div></div>)) 
                             : 
-                            (sent.length === 0 ? <div className="text-gray-500 text-center mt-10">No sent mail</div> : sent.map((m,i)=><div key={i} className="border-b p-3 hover:bg-blue-50 cursor-pointer"><div className="font-bold flex justify-between"><span>To: {m.to}</span><span className="text-xs font-normal text-gray-500">{m.date}</span></div><div>{m.subject}</div></div>))
+                            (sent.length === 0 ? <div className="text-gray-500 text-center mt-10">No sent mail</div> : sent.map((m,i)=><div key={i} onClick={() => showToast(`${m.subject} — preview simulated`, 'simulation')} className="border-b p-3 hover:bg-blue-50 cursor-pointer"><div className="font-bold flex justify-between"><span>To: {m.to}</span><span className="text-xs font-normal text-gray-500">{m.date}</span></div><div>{m.subject}</div></div>))
                         }
                     </div>
                 )}
@@ -528,9 +528,9 @@ const WordApp = () => {
             <div className="bg-[#2B579A] text-white h-8 flex justify-between items-center px-2 text-xs">
                 <div className="flex items-center gap-4">
                     <div className="flex gap-2">
-                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50"/>
+                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Save is simulated in WinSim', 'simulation')}/>
+                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Undo is simulated in WinSim', 'simulation')}/>
+                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50" onClick={() => showToast('Redo is simulated in WinSim', 'simulation')}/>
                     </div>
                     <span>Document1 - Word</span>
                 </div>
@@ -554,7 +554,7 @@ const WordApp = () => {
                 <div className="h-24 bg-white flex px-2 py-1 gap-2 items-start overflow-hidden text-gray-800">
                     {/* Clipboard */}
                     <div className="flex flex-col items-center justify-between h-full px-2 border-r border-gray-200 min-w-[60px]">
-                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded">
+                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded" onClick={() => showToast('Paste is simulated in WinSim', 'simulation')}>
                             <Clipboard size={24} className="text-gray-600"/>
                             <span className="text-[10px]">Paste</span>
                         </div>
@@ -571,9 +571,9 @@ const WordApp = () => {
                             <select className="border border-gray-300 text-xs h-6 w-12 bg-white outline-none"><option>11</option></select>
                         </div>
                         <div className="flex gap-1 mb-1">
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold"><Bold size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic"><Italic size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline"><Underline size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Bold size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Italic size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Underline size={14}/></div>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto text-center">Font</span>
                     </div>
@@ -581,12 +581,12 @@ const WordApp = () => {
                     {/* Paragraph */}
                     <div className="flex flex-col h-full px-2 border-r border-gray-200 min-w-[140px]">
                         <div className="flex gap-1 mb-1">
-                            <List size={14} className="cursor-pointer hover:bg-gray-200 p-0.5 rounded"/>
+                            <List size={14} className="cursor-pointer hover:bg-gray-200 p-0.5 rounded" onClick={() => showToast('Bullets are visual-only in this simulation', 'simulation')}/>
                         </div>
                         <div className="flex gap-1 mb-1">
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignLeft size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignCenter size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignRight size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignLeft size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignCenter size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignRight size={14}/></div>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto text-center">Paragraph</span>
                     </div>
@@ -595,7 +595,7 @@ const WordApp = () => {
                     <div className="flex flex-col h-full px-2 border-r border-gray-200 flex-1">
                         <div className="flex gap-1 overflow-hidden h-14">
                             {['Normal', 'No Spacing', 'Heading 1', 'Heading 2', 'Title'].map(s => (
-                                <div key={s} className="flex flex-col items-center justify-center border border-transparent hover:border-gray-300 bg-white p-1 min-w-[60px] cursor-pointer">
+                                <div key={s} onClick={() => showToast(`${s} style is simulated`, 'simulation')} className="flex flex-col items-center justify-center border border-transparent hover:border-gray-300 bg-white p-1 min-w-[60px] cursor-pointer">
                                     <div className="text-xl leading-none mb-1">AaBbCc</div>
                                     <div className="text-[10px] whitespace-nowrap">{s}</div>
                                 </div>
@@ -625,9 +625,9 @@ const WordApp = () => {
                 <div className="flex gap-4 items-center">
                     <span>Focus</span>
                     <div className="flex items-center gap-2">
-                        <Minus size={10} className="cursor-pointer"/>
+                        <Minus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <div className="w-24 h-1 bg-white/30 rounded-full"><div className="w-1/2 h-full bg-white rounded-full"></div></div>
-                        <Plus size={10} className="cursor-pointer"/>
+                        <Plus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <span>100%</span>
                     </div>
                 </div>
@@ -669,9 +669,9 @@ const ExcelApp = () => {
             <div className="bg-[#217346] text-white h-8 flex justify-between items-center px-2 text-xs">
                 <div className="flex items-center gap-4">
                     <div className="flex gap-2">
-                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50"/>
+                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Save is simulated in WinSim', 'simulation')}/>
+                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Undo is simulated in WinSim', 'simulation')}/>
+                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50" onClick={() => showToast('Redo is simulated in WinSim', 'simulation')}/>
                     </div>
                     <span>Book1 - Excel</span>
                 </div>
@@ -694,7 +694,7 @@ const ExcelApp = () => {
                 </div>
                 <div className="h-24 bg-white flex px-2 py-1 gap-2 items-start overflow-hidden text-gray-800">
                     <div className="flex flex-col items-center justify-between h-full px-2 border-r border-gray-200 min-w-[60px]">
-                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded">
+                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded" onClick={() => showToast('Paste is simulated in WinSim', 'simulation')}>
                             <Clipboard size={24} className="text-gray-600"/>
                             <span className="text-[10px]">Paste</span>
                         </div>
@@ -706,17 +706,17 @@ const ExcelApp = () => {
                             <select className="border border-gray-300 text-xs h-6 w-12 bg-white outline-none"><option>11</option></select>
                         </div>
                         <div className="flex gap-1 mb-1">
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold"><Bold size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic"><Italic size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline"><Underline size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Bold size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Italic size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Underline size={14}/></div>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto text-center">Font</span>
                     </div>
                     <div className="flex flex-col h-full px-2 border-r border-gray-200 min-w-[100px]">
                         <div className="flex gap-1 mb-1 mt-1 justify-center">
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignLeft size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignCenter size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer"><AlignRight size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignLeft size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignCenter size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer" onClick={() => showToast('Alignment is visual-only in this simulation', 'simulation')}><AlignRight size={14}/></div>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto text-center">Alignment</span>
                     </div>
@@ -744,9 +744,9 @@ const ExcelApp = () => {
                 <div className="flex gap-4 items-center">
                     <span>Normal View</span>
                     <div className="flex items-center gap-2">
-                        <Minus size={10} className="cursor-pointer"/>
+                        <Minus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <div className="w-24 h-1 bg-white/30 rounded-full"><div className="w-1/2 h-full bg-white rounded-full"></div></div>
-                        <Plus size={10} className="cursor-pointer"/>
+                        <Plus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <span>100%</span>
                     </div>
                 </div>
@@ -788,9 +788,9 @@ const PowerPointApp = () => {
             <div className="bg-[#D24726] text-white h-8 flex justify-between items-center px-2 text-xs">
                 <div className="flex items-center gap-4">
                     <div className="flex gap-2">
-                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded"/>
-                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50"/>
+                        <Save size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Save is simulated in WinSim', 'simulation')}/>
+                        <Undo size={14} className="cursor-pointer hover:bg-white/20 rounded" onClick={() => showToast('Undo is simulated in WinSim', 'simulation')}/>
+                        <Redo size={14} className="cursor-pointer hover:bg-white/20 rounded opacity-50" onClick={() => showToast('Redo is simulated in WinSim', 'simulation')}/>
                     </div>
                     <span>Presentation1 - PowerPoint</span>
                 </div>
@@ -813,14 +813,14 @@ const PowerPointApp = () => {
                 </div>
                 <div className="h-24 bg-white flex px-2 py-1 gap-2 items-start overflow-hidden text-gray-800">
                     <div className="flex flex-col items-center justify-between h-full px-2 border-r border-gray-200 min-w-[60px]">
-                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded">
+                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded" onClick={() => showToast('Paste is simulated in WinSim', 'simulation')}>
                             <Clipboard size={24} className="text-gray-600"/>
                             <span className="text-[10px]">Paste</span>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto">Clipboard</span>
                     </div>
                     <div className="flex flex-col h-full px-2 border-r border-gray-200 min-w-[80px] items-center">
-                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded">
+                        <div className="flex flex-col items-center cursor-pointer hover:bg-gray-100 p-1 rounded" onClick={() => showToast('Paste is simulated in WinSim', 'simulation')}>
                             <div className="border border-gray-300 p-1 bg-white mb-1"><FileText size={16}/></div>
                             <span className="text-[10px] text-center">New<br/>Slide</span>
                         </div>
@@ -832,9 +832,9 @@ const PowerPointApp = () => {
                             <select className="border border-gray-300 text-xs h-6 w-12 bg-white outline-none"><option>60</option></select>
                         </div>
                         <div className="flex gap-1 mb-1">
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold"><Bold size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic"><Italic size={14}/></div>
-                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline"><Underline size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer font-bold" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Bold size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer italic" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Italic size={14}/></div>
+                            <div className="p-1 hover:bg-gray-200 rounded cursor-pointer underline" onClick={() => showToast('Formatting is visual-only in this simulation', 'simulation')}><Underline size={14}/></div>
                         </div>
                         <span className="text-[10px] text-gray-600 mt-auto text-center">Font</span>
                     </div>
@@ -877,9 +877,9 @@ const PowerPointApp = () => {
                     <span>Notes</span>
                     <span>Comments</span>
                     <div className="flex items-center gap-2">
-                        <Minus size={10} className="cursor-pointer"/>
+                        <Minus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <div className="w-24 h-1 bg-white/30 rounded-full"><div className="w-1/2 h-full bg-white rounded-full"></div></div>
-                        <Plus size={10} className="cursor-pointer"/>
+                        <Plus size={10} className="cursor-pointer" onClick={() => showToast('Zoom is simulated in WinSim', 'simulation')}/>
                         <span>Fit</span>
                     </div>
                 </div>
