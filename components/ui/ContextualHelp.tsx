@@ -82,7 +82,7 @@ const HELP_CONTENT: Partial<Record<InstallState, { title: string, text: string }
   },
   [InstallState.DESKTOP]: {
     title: "Windows Desktop",
-    text: "Simulation Complete! You are now in the desktop environment. Explore the Start Menu, open apps like VS Code or Edge, or try 'Ctrl+Shift+Esc' to open Task Manager."
+    text: "Simulation Complete! You are now in the desktop environment. Explore the Start Menu, open apps like VS Code or Edge, or try 'Ctrl+Shift+Esc' to open Task Manager. Built by Arjan KC — open Start, then IT Training, for free IT courses at arjankc.com.np."
   },
   [InstallState.RECOVERY_CHOOSE_OPTION]: {
     title: "Recovery Environment",

@@ -6,12 +6,12 @@ import {
     HardDrive, Activity, Palette, Play, Cpu, Layers, Database, ChevronRight, ChevronDown, Trash2,
     Bluetooth, Plane, Sun, Accessibility, BatteryCharging, Gamepad2, Flag, Smile, Bomb, Copy,
     Shield, Mail, Globe, Lock, CheckCircle, AlertTriangle, User,
-    Download, Edit3, Send, Grid3X3, Projector, CheckSquare, List, Box, Mic, BarChart3, Binary, ArrowRight, Home, RefreshCw, Star, Disc,
+    Download, Edit3, Send, Grid3X3, Projector, CheckSquare, List, Box, Mic, BarChart3, Binary, ArrowRight, Home, RefreshCw, Star, Disc, GraduationCap,
     Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight, Save, Undo, Redo, Clipboard, Scissors, Plus, Printer
 } from 'lucide-react';
 import { generateWelcomeMessage } from '../../services/geminiService';
 import { playSound } from '../../services/soundService';
-import { useSimulation } from '../../contexts/SimulationContext';
+import { useSimulation, trackEvent, openExternal } from '../../contexts/SimulationContext';
 
 interface DesktopProps {
     username?: string;
@@ -927,6 +927,7 @@ const MinesweeperApp = () => (
 );
 
 const BrowserApp = ({ onDownload }: { onDownload: (file: string) => void }) => {
+    const { showToast } = useSimulation();
     const [url, setUrl] = useState("https://www.google.com");
     const [input, setInput] = useState("https://www.google.com");
     const [history, setHistory] = useState<string[]>(["https://www.google.com"]);
@@ -991,6 +992,11 @@ const BrowserApp = ({ onDownload }: { onDownload: (file: string) => void }) => {
                         <div onClick={() => navigate("https://www.ibm.com/products/spss-statistics")} className="flex flex-col items-center gap-2 cursor-pointer hover:bg-gray-100 p-4 rounded">
                             <div className="w-12 h-12 bg-blue-700 rounded flex items-center justify-center text-white font-bold text-xs p-1 text-center">IBM SPSS</div>
                             <span className="text-sm">SPSS</span>
+                        </div>
+                        {/* Real-world lead CTA: free IT learning hub (opens real site) */}
+                        <div onClick={() => { trackEvent('sim_cta_click', { cta: 'edge_tab_training' }); openExternal('https://arjankc.com.np/tools/interactive-learning-tools-nepal.html'); }} title="Free IT courses (opens arjankc.com.np)" className="flex flex-col items-center gap-2 cursor-pointer hover:bg-gray-100 p-4 rounded">
+                            <div className="w-12 h-12 bg-teal-600 rounded flex items-center justify-center text-white font-bold text-xl">IT</div>
+                            <span className="text-sm">Learn IT</span>
                         </div>
                     </div>
                 </div>
@@ -1069,7 +1075,7 @@ const BrowserApp = ({ onDownload }: { onDownload: (file: string) => void }) => {
                     <input className="flex-1 outline-none text-sm" value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if(e.key === 'Enter') handleSearch(e); }}/>
                 </div>
                 <div className="flex gap-2 text-gray-500 px-2">
-                    <Star size={18} className="cursor-pointer hover:text-yellow-500"/>
+                    <Star size={18} className="cursor-pointer hover:text-yellow-500" onClick={() => showToast('Bookmarks are simulated in WinSim', 'simulation')}/>
                     <User size={18}/>
                 </div>
             </div>
@@ -1750,10 +1756,25 @@ export const Desktop: React.FC<DesktopProps> = ({ username = "User", onRestart }
     // App Launchers - Defined early to be used in effects if needed
     const launchTaskMgr = () => openWindow('taskmgr', 'Task Manager', <Activity size={18} className="text-green-600"/>, <TaskManagerApp openWindows={[]} onCloseWindow={closeWindow} onBsod={() => setBsod(true)}/>, 600, 450);
 
+    // Real-world lead CTA: opens the free IT learning hub in a new tab.
+    // Fullscreen is exited first so the new tab is actually visible.
+    const launchTraining = () => {
+        playSound('click');
+        setStartMenuOpen(false);
+        trackEvent('sim_cta_click', { cta: 'start_menu_training' });
+        openExternal('https://arjankc.com.np/tools/interactive-learning-tools-nepal.html');
+    };
+
     // Initial apps launch
     useEffect(() => {
         // Startup sound
         setTimeout(() => playSound('startup'), 500);
+        trackEvent('desktop_reached');
+
+        // One-time pointer to the real-world learning hub (drives CTA discovery).
+        const tipTimer = setTimeout(() => {
+            showToast('Tip: open Start → IT Training for free IT courses', 'info');
+        }, 6000);
 
         const timer = setInterval(() => setTime(new Date()), 1000);
         
@@ -1787,6 +1808,7 @@ export const Desktop: React.FC<DesktopProps> = ({ username = "User", onRestart }
         window.addEventListener('keydown', handleGlobalKey);
         return () => {
             clearInterval(timer);
+            clearTimeout(tipTimer);
             window.removeEventListener('click', handleClickOutside);
             window.removeEventListener('keydown', handleGlobalKey);
         };
@@ -2053,6 +2075,11 @@ export const Desktop: React.FC<DesktopProps> = ({ username = "User", onRestart }
                     <div className="w-10 h-10 bg-white border border-gray-300 rounded flex items-center justify-center text-gray-700"><HardDrive/></div>
                     <div className="text-white text-xs mt-1 text-center drop-shadow-md text-shadow">Disk Mgmt</div>
                 </div>
+                {/* Real-world lead CTA: free IT learning hub */}
+                <div onClick={launchTraining} title="Free IT courses (opens arjankc.com.np)" className="flex flex-col items-center group cursor-pointer p-2 hover:bg-white/10 rounded border border-transparent hover:border-white/10 w-24">
+                    <div className="w-10 h-10 bg-teal-600 rounded flex items-center justify-center drop-shadow-md"><GraduationCap className="text-white"/></div>
+                    <span className="text-white text-xs mt-1 text-center drop-shadow-md text-shadow">IT Training</span>
+                </div>
             </div>
 
             {/* Notification/Welcome Toast */}
@@ -2206,6 +2233,11 @@ export const Desktop: React.FC<DesktopProps> = ({ username = "User", onRestart }
                                  <div onClick={launchDiskManagement} className={`flex flex-col items-center gap-2 p-2 rounded cursor-pointer transition-colors ${itemHoverClass}`}>
                                      <div className="w-10 h-10 bg-white border border-gray-300 rounded flex items-center justify-center text-gray-700"><HardDrive/></div>
                                      <div className="text-[11px]">Disk Mgmt</div>
+                                 </div>
+                                 {/* Real-world lead CTA: free IT learning hub */}
+                                 <div onClick={launchTraining} title="Free IT courses (opens arjankc.com.np)" className={`flex flex-col items-center gap-2 p-2 rounded cursor-pointer transition-colors ${itemHoverClass}`}>
+                                     <div className="w-10 h-10 bg-teal-600 text-white rounded flex items-center justify-center"><GraduationCap/></div>
+                                     <div className="text-[11px]">IT Training</div>
                                  </div>
                              </div>
                          </div>

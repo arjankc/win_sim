@@ -41,3 +41,32 @@ export const useSimulation = () => {
   }
   return context;
 };
+
+/**
+ * Analytics hook for the sim funnel. GTM is loaded in index.html, so
+ * dataLayer pushes are cheap and let us measure sim_start →
+ * bios_complete → desktop_reached → sim_cta_click. Guarded: no-op
+ * when dataLayer is unavailable (ad blockers, preview builds).
+ */
+export const trackEvent = (event: string, params?: Record<string, unknown>) => {
+  try {
+    const w = window as unknown as { dataLayer?: unknown[] };
+    if (Array.isArray(w.dataLayer)) {
+      w.dataLayer.push({ event, ...(params || {}) });
+    }
+  } catch {
+    // Analytics must never break the simulation.
+  }
+};
+
+/** Open a real (non-simulated) page: exit fullscreen first so the new tab is visible. */
+export const openExternal = (url: string) => {
+  try {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => undefined);
+    }
+  } catch {
+    // ignore
+  }
+  window.open(url, '_blank', 'noopener');
+};

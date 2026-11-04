@@ -8,7 +8,7 @@ import { Desktop } from './components/screens/Desktop';
 import { ContextualHelp } from './components/ui/ContextualHelp';
 import { AlertTriangle, Power, Maximize2, ChevronDown, Info, RotateCcw } from 'lucide-react';
 import { playSound } from './services/soundService';
-import { SimulationProvider, useSimulation } from './contexts/SimulationContext';
+import { SimulationProvider, useSimulation, trackEvent } from './contexts/SimulationContext';
 
 // Toast Component
 const ToastDisplay = () => {
@@ -71,6 +71,7 @@ const AppContent: React.FC = () => {
 
     // Resume audio context if it was suspended (browser policy)
     playSound('click');
+    trackEvent('sim_start', { start_point: startPoint });
     setCurrentState(startPoint);
     setHasStarted(true);
   };
@@ -141,6 +142,7 @@ const AppContent: React.FC = () => {
 
   const handleBiosSave = (newConfig: BiosConfig) => {
       setBiosConfig(newConfig);
+      trackEvent('bios_complete');
       setCurrentState(InstallState.BOOT_CHECK);
   };
 
